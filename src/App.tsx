@@ -1,5 +1,16 @@
-const App = () => {
-  return <div>App</div>;
+import { ThemeProvider } from "@/components/ui/theme-provider";
+import type { ReactNode } from "react";
+
+interface AppProps {
+  children?: ReactNode;
+}
+
+const App = ({ children }: AppProps) => {
+  return (
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      {children}
+    </ThemeProvider>
+  );
 };
 
 export default App;
