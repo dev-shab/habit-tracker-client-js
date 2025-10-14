@@ -18,11 +18,14 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    signup: (state, action) => {
+    signUp: (state, action) => {
+      state.user = action.payload;
+    },
+    login: (state, action) => {
       state.user = action.payload;
     },
   },
 });
 
-export const { signup } = authSlice.actions;
+export const { signUp } = authSlice.actions;
 export default authSlice.reducer;

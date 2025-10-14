@@ -1,7 +1,7 @@
 import { CalendarCheck } from "lucide-react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link } from "react-router";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
   Card,
   CardContent,
@@ -13,9 +13,8 @@ import {
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { signUp } from "@/services/auth";
-import { signup } from "@/store/slice/authSlice";
-import type { RootState } from "@/store";
+import * as authService from "@/services/auth";
+import { signUp } from "@/store/slice/authSlice";
 
 interface IformInput {
   name: string;
@@ -25,17 +24,13 @@ interface IformInput {
 
 const Signup = () => {
   const dispatch = useDispatch();
-  const auth = useSelector<RootState>(store => store.auth);
   const { register, handleSubmit } = useForm<IformInput>();
 
   const onSubmit: SubmitHandler<IformInput> = async data => {
     const { name, email, password } = data;
-    const response = await signUp(name, email, password);
-    dispatch(signup(response.data.user));
-    console.log(response);
+    const response = await authService.signUp(name, email, password);
+    dispatch(signUp(response.data.user));
   };
-
-  console.log(auth);
 
   return (
     <div className="flex items-center justify-center min-h-screen p-4">
