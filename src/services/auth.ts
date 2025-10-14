@@ -18,3 +18,12 @@ export const login = async (email: string, password: string) => {
     console.error(error);
   }
 };
+
+export const logout = async () => {
+  try {
+    const response = await axios.post(`${API_BASE_URL}/auth/logout`);
+    return response.data;
+  } catch (error) {
+    console.error(error);
+  }
+};
