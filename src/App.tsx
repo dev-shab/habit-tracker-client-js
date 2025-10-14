@@ -1,5 +1,5 @@
-import { ThemeProvider } from "@/components/ui/theme-provider";
 import type { ReactNode } from "react";
+import { ThemeProvider } from "@/components/ui/theme-provider";
 
 interface AppProps {
   children?: ReactNode;
@@ -7,7 +7,7 @@ interface AppProps {
 
 const App = ({ children }: AppProps) => {
   return (
-    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
       {children}
     </ThemeProvider>
   );
