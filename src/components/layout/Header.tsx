@@ -3,8 +3,17 @@ import { Link } from "react-router";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useUser } from "@/hooks/useUser";
+import * as authService from "@/services/auth";
 
 const Header = () => {
+  const { setUser } = useUser();
+
+  const handleLogout = async () => {
+    await authService.logout();
+    setUser(null);
+  };
+
   return (
     <div className="flex p-2 justify-between items-center w-full border-b-2">
       <Link className="flex items-center" to="/">
@@ -28,7 +37,7 @@ const Header = () => {
         <Tooltip>
           <TooltipTrigger asChild>
             <Link to="/login">
-              <Button variant="ghost" size="icon" aria-label="Submit">
+              <Button variant="ghost" size="icon" aria-label="Submit" onClick={handleLogout}>
                 <LogOut />
               </Button>
             </Link>
