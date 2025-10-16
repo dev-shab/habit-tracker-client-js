@@ -3,7 +3,20 @@ import axios from "axios";
 
 export const getHabits = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/habits`, { withCredentials: true });
+    const { data: response } = await axios.get(`${API_BASE_URL}/habits`, { withCredentials: true });
+    return response.data;
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+export const createHabit = async ({ name, color }: { name: string; color: string }) => {
+  try {
+    const { data: response } = await axios.post(
+      `${API_BASE_URL}/habits`,
+      { name, color },
+      { withCredentials: true }
+    );
     return response.data;
   } catch (error) {
     console.error(error);

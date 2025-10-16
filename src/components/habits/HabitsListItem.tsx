@@ -8,7 +8,7 @@ interface HabitsListItemProps {
 
 const HabitsListItem = ({ habit }: HabitsListItemProps) => {
   return (
-    <div className="rounded-xl p-6 border hover:shadow-lg transition cursor-pointer">
+    <div className="rounded-xl p-6 border hover:shadow-lg transition cursor-pointer mb-4">
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center space-x-3">
           <div className={`w-4 h-4 rounded-full`} style={{ backgroundColor: habit.color }}></div>
