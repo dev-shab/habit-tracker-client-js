@@ -1,5 +1,5 @@
 import { CalendarCheck, LogOut, User } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -8,10 +8,12 @@ import * as authService from "@/services/auth";
 
 const Header = () => {
   const { setUser } = useUser();
+  const navigate = useNavigate();
 
   const handleLogout = async () => {
     await authService.logout();
     setUser(null);
+    navigate("/login");
   };
 
   return (
