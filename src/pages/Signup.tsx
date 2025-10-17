@@ -1,7 +1,7 @@
+import { useEffect } from "react";
 import { CalendarCheck } from "lucide-react";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { Link } from "react-router";
-import { useDispatch } from "react-redux";
+import { Link, useNavigate } from "react-router";
 import {
   Card,
   CardContent,
@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import * as authService from "@/services/auth";
-import { signUp } from "@/store/slice/authSlice";
+import { useUser } from "@/hooks/useUser";
 
 interface IformInput {
   name: string;
@@ -23,14 +23,25 @@ interface IformInput {
 }
 
 const Signup = () => {
-  const dispatch = useDispatch();
   const { register, handleSubmit } = useForm<IformInput>();
+  const { setUser } = useUser();
+  const navigate = useNavigate();
 
   const onSubmit: SubmitHandler<IformInput> = async data => {
     const { name, email, password } = data;
     const response = await authService.signUp(name, email, password);
-    dispatch(signUp(response.data.user));
+    setUser(response.data.user);
+    navigate("/");
   };
+
+  useEffect(() => {
+    const fetchCurrentUser = async () => {
+      const response = await authService.currentUser();
+      setUser(response.data.user);
+      navigate("/");
+    };
+    fetchCurrentUser();
+  }, []);
 
   return (
     <div className="flex items-center justify-center min-h-screen p-4">

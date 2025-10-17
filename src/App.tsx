@@ -7,7 +7,7 @@ interface AppProps {
 
 const App = ({ children }: AppProps) => {
   return (
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       {children}
     </ThemeProvider>
   );
