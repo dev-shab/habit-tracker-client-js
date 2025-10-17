@@ -22,3 +22,24 @@ export const createHabit = async ({ name, color }: { name: string; color: string
     console.error(error);
   }
 };
+
+export const editHabit = async ({
+  id,
+  name,
+  color,
+}: {
+  id: string;
+  name: string;
+  color: string;
+}) => {
+  try {
+    const { data: response } = await axios.put(
+      `${API_BASE_URL}/habits/${id}`,
+      { name, color },
+      { withCredentials: true }
+    );
+    return response.data;
+  } catch (error) {
+    console.error(error);
+  }
+};
