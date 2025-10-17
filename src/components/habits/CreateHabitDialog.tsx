@@ -26,7 +26,7 @@ interface IformInput {
 
 const CreateHabitDialog = ({ open, setOpen }: CreateHabitDialogProps) => {
   const queryClient = useQueryClient();
-  const { register, handleSubmit, control, setValue } = useForm<IformInput>({
+  const { register, handleSubmit, control, reset } = useForm<IformInput>({
     defaultValues: {
       color: "#22194D",
     },
@@ -43,7 +43,10 @@ const CreateHabitDialog = ({ open, setOpen }: CreateHabitDialogProps) => {
       name: data.name,
       color: data.color,
     });
-    setValue("name", "");
+    reset({
+      name: "",
+      color: "#22194D",
+    });
     setOpen(false);
   };
 
@@ -79,10 +82,17 @@ const CreateHabitDialog = ({ open, setOpen }: CreateHabitDialogProps) => {
           </div>
           <DialogFooter>
             <div className="flex w-full">
-              <Button className="flex-1 my-2 mr-1" onClick={() => setOpen(false)}>
+              <Button
+                type="button"
+                variant="secondary"
+                className="flex-1 my-2 mr-1"
+                onClick={() => setOpen(false)}
+              >
                 Cancel
               </Button>
-              <Button className="flex-1 my-2 ml-1">Create Habit</Button>
+              <Button type="submit" className="flex-1 my-2 ml-1">
+                Create Habit
+              </Button>
             </div>
           </DialogFooter>
         </form>

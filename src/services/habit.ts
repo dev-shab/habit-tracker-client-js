@@ -43,3 +43,14 @@ export const editHabit = async ({
     console.error(error);
   }
 };
+
+export const deleteHabit = async ({ id }: { id: string }) => {
+  try {
+    const { data: response } = await axios.delete(`${API_BASE_URL}/habits/${id}`, {
+      withCredentials: true,
+    });
+    return response.data;
+  } catch (error) {
+    console.error(error);
+  }
+};

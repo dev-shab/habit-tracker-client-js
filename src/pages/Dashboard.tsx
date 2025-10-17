@@ -7,16 +7,23 @@ import HabitsListItem from "@/components/habits/HabitsListItem";
 import CreateHabitDialog from "@/components/habits/CreateHabitDialog";
 import { useQuery } from "@tanstack/react-query";
 import EditHabitDialog from "@/components/habits/EditHabitDialog";
+import DeleteHabitDialog from "@/components/habits/DeleteHabitDialog";
 
 const Dashboard = () => {
   const { data } = useQuery({ queryKey: ["habits"], queryFn: habitService.getHabits });
   const [createOpen, setCreateOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const [habit, setHabit] = useState<Habit | null>(null);
 
   const handleEditClick = (habit: Habit) => {
     setHabit(habit);
     setEditOpen(true);
+  };
+
+  const handleDeleteClick = (habit: Habit) => {
+    setHabit(habit);
+    setDeleteOpen(true);
   };
 
   return (
@@ -33,11 +40,19 @@ const Dashboard = () => {
       </div>
 
       {data?.map((habit: Habit) => {
-        return <HabitsListItem habit={habit} key={habit._id} onEdit={handleEditClick} />;
+        return (
+          <HabitsListItem
+            habit={habit}
+            key={habit._id}
+            onEdit={handleEditClick}
+            onDelete={handleDeleteClick}
+          />
+        );
       })}
 
       <CreateHabitDialog open={createOpen} setOpen={setCreateOpen} />
       {habit && <EditHabitDialog habit={habit} open={editOpen} setOpen={setEditOpen} />}
+      {habit && <DeleteHabitDialog habit={habit} open={deleteOpen} setOpen={setDeleteOpen} />}
     </div>
   );
 };

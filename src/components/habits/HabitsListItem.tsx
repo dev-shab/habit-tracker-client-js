@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 interface HabitsListItemProps {
   habit: Habit;
   onEdit: (habit: Habit) => void;
+  onDelete: (habit: Habit) => void;
 }
 
-const HabitsListItem = ({ habit, onEdit }: HabitsListItemProps) => {
+const HabitsListItem = ({ habit, onEdit, onDelete }: HabitsListItemProps) => {
   return (
     <div>
       <div className="rounded-xl p-6 border hover:shadow-lg transition cursor-pointer mb-4">
@@ -20,7 +21,7 @@ const HabitsListItem = ({ habit, onEdit }: HabitsListItemProps) => {
             <Button variant="ghost" onClick={() => onEdit(habit)}>
               <Edit2 />
             </Button>
-            <Button variant="ghost">
+            <Button variant="ghost" onClick={() => onDelete(habit)}>
               <Trash2 color="red" />
             </Button>
           </div>

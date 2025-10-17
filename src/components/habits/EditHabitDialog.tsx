@@ -89,7 +89,12 @@ const EditHabitDialog = ({ habit, open, setOpen }: EditHabitDialogProps) => {
           </div>
           <DialogFooter>
             <div className="flex w-full">
-              <Button type="button" className="flex-1 my-2 mr-1" onClick={() => setOpen(false)}>
+              <Button
+                type="button"
+                variant="secondary"
+                className="flex-1 my-2 mr-1"
+                onClick={() => setOpen(false)}
+              >
                 Cancel
               </Button>
               <Button type="submit" className="flex-1 my-2 ml-1">
