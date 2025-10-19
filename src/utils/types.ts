@@ -12,3 +12,10 @@ export interface Habit {
   color: string;
   order: number;
 }
+
+export interface Completion {
+  _id: string;
+  habitId: string;
+  userId: string;
+  date: string;
+}
