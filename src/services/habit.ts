@@ -1,6 +1,17 @@
 import { API_BASE_URL } from "@/utils/constants";
 import axios from "axios";
 
+export const getHabit = async (id: string) => {
+  try {
+    const { data: response } = await axios.get(`${API_BASE_URL}/habits/${id}`, {
+      withCredentials: true,
+    });
+    return response.data;
+  } catch (error) {
+    console.error(error);
+  }
+};
+
 export const getHabits = async () => {
   try {
     const { data: response } = await axios.get(`${API_BASE_URL}/habits`, { withCredentials: true });

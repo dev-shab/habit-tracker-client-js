@@ -1,4 +1,4 @@
-import { CalendarCheck, LogOut, User } from "lucide-react";
+import { CalendarCheck, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Button } from "@/components/ui/button";
@@ -24,18 +24,6 @@ const Header = () => {
       </Link>
       <div className="flex justify-between items-center m-2 gap-2">
         <ModeToggle />
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Link to="/profile">
-              <Button variant="ghost" size="icon" aria-label="Submit">
-                <User />
-              </Button>
-            </Link>
-          </TooltipTrigger>
-          <TooltipContent>
-            <p>Profile</p>
-          </TooltipContent>
-        </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
             <Link to="/login">

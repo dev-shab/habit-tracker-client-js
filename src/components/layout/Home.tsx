@@ -1,7 +1,24 @@
+import { useEffect } from "react";
+import { Outlet, useNavigate } from "react-router";
 import Header from "@/components/layout/Header";
-import { Outlet } from "react-router";
+import * as authService from "@/services/auth";
+import { useUser } from "@/hooks/useUser";
 
 const Home = () => {
+  const { setUser } = useUser();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchCurrentUser = async () => {
+      const response = await authService.currentUser();
+      if (response?.data?.user) {
+        setUser(response.data.user);
+      } else {
+        navigate("/login");
+      }
+    };
+    fetchCurrentUser();
+  }, []);
   return (
     <>
       <Header />
