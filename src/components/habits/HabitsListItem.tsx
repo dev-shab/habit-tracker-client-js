@@ -2,6 +2,8 @@ import { Edit2, Trash2 } from "lucide-react";
 import type { Habit } from "@/utils/types";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router";
+import * as completionService from "@/services/completion";
+import { useQuery } from "@tanstack/react-query";
 
 interface HabitsListItemProps {
   habit: Habit;
@@ -11,6 +13,18 @@ interface HabitsListItemProps {
 
 const HabitsListItem = ({ habit, onEdit, onDelete }: HabitsListItemProps) => {
   const navigate = useNavigate();
+  const month = new Date();
+  const year = month.getFullYear();
+  const monthNumber = month.getMonth() + 1;
+  const pad = (n: number) => n.toString().padStart(2, "0");
+  const startDate = `${year}-${pad(monthNumber)}-01`;
+  const lastDay = new Date(year, monthNumber, 0).getDate();
+  const endDate = `${year}-${pad(monthNumber)}-${pad(lastDay)}`;
+
+  const { data: completions } = useQuery({
+    queryKey: ["completions", habit._id, startDate, endDate],
+    queryFn: () => completionService.getCompletions(habit._id!, startDate, endDate),
+  });
 
   return (
     <div>
@@ -46,7 +60,7 @@ const HabitsListItem = ({ habit, onEdit, onDelete }: HabitsListItemProps) => {
         </div>
         <div className={`flex items-center justify-between pt-4 border-t`}>
           <span className={`text-sm`}>This month</span>
-          <span className={`font-bold`}>8 days</span>
+          <span className={`font-bold`}>{completions?.length || 0} days</span>
         </div>
       </div>
     </div>
